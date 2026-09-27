@@ -93,10 +93,17 @@ print('PASS NO_COLOR')
 # 远程脚本仅返回本地测试内容，验证实际进程替换执行与交互终端传递。
 t = Terminal(r"""
 curl() {
-    [[ "$*" == '-sL https://run.NodeQuality.com' ]] || return 99
-    printf '%s\n' 'printf "NQ_TEST_PROMPT\n"; read -r answer; printf "NQ_TEST_RESULT:%s\n" "$answer"'
+    case "$*" in
+        '-sL https://run.NodeQuality.com')
+            printf '%s\n' 'printf "NQ_TEST_PROMPT\n"; read -r answer; printf "NQ_TEST_RESULT:%s\n" "$answer"' ;;
+        '-sSL https://linuxmirrors.cn/main.sh')
+            printf '%s\n' 'printf "MIRRORS_TEST_PROMPT\n"; read -r answer; printf "MIRRORS_TEST_RESULT:%s\n" "$answer"' ;;
+        *) return 99 ;;
+    esac
 }
+APT_UPDATED=1
 main
+printf 'APT_CACHE:%s\n' "$APT_UPDATED"
 """)
 try:
     t.expect('数字输入：')
@@ -106,10 +113,16 @@ try:
     t.send('hello\n'); t.expect('NQ_TEST_RESULT:hello')
     t.expect('按任意键返回菜单'); t.send(' ')
     t.expect('返回上级菜单'); t.expect('数字输入：')
+    t.send('2\n'); t.expect('MIRRORS_TEST_PROMPT')
+    t.send('mirror\n'); t.expect('MIRRORS_TEST_RESULT:mirror')
+    t.expect('按任意键返回菜单'); t.send(' ')
+    t.expect('返回上级菜单'); t.expect('数字输入：')
     t.send('q'); t.expect('Debian 管理工具'); t.expect('数字输入：')
     # 返回主菜单后仍选中“常用脚本”；下箭头选择子菜单的返回项。
     t.send('\n'); t.expect('返回上级菜单'); t.expect('数字输入：')
     t.send('\x1b[B'); t.expect('数字输入：')
-    t.send('\n'); t.expect('Debian 管理工具')
+    t.send('\x1b[B'); t.expect('数字输入：')
+    t.send('\n'); t.expect('Debian 管理工具'); t.expect('数字输入：')
+    t.send('q'); t.expect('APT_CACHE:0')
 finally: t.close()
-print('PASS NQ submenu: command, child TTY input, q/back navigation and preserved selection')
+print('PASS scripts submenu: commands, child TTY input, q/back navigation, preserved selection and APT cache reset')

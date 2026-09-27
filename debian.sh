@@ -704,6 +704,7 @@ HELP
     local main_actions=(set_libs app_docker docker_tcp_tls app_zsh set_ssh set_swapfile set_ntp set_hostname set_update set_clean clean_log '@scripts' '')
     local main_labels=('安装常用工具（含 sudo）' '安装 Docker' '开启 Docker TCP 双向 TLS' '配置 ZSH' '配置 SSH 密钥登录' '配置 swap' '配置时间同步' '修改主机名' '升级系统' '清理软件缓存及无用包' '清理旧 journal' '常用脚本' '退出')
     local actions=("${main_actions[@]}") labels=("${main_labels[@]}") submenu=0 main_current=0
+    local script_url script_flags
     while true; do
         if [[ -t 1 && ${TERM:-dumb} != dumb ]]; then printf '\033[H\033[2J'; fi
         if ((submenu)); then printf '\n常用脚本\n↑ ↓ 选择 · 回车执行 · q 返回上级\n\n'
@@ -746,16 +747,22 @@ HELP
                 fi
                 if [[ ${actions[current]} == '@scripts' ]]; then
                     main_current=$current; current=0; digits=''; submenu=1
-                    actions=('@nq' ''); labels=('NQ脚本' '返回上级菜单'); continue
+                    actions=('@nq' '@mirrors' ''); labels=('NQ脚本' '一键换源' '返回上级菜单'); continue
                 fi
                 printf '\n'
-                if [[ ${actions[current]} == '@nq' ]]; then
+                if ((submenu)); then
                     if has curl || apt_install ca-certificates curl; then
-                        log INFO '开始执行 NQ脚本'
-                        if bash <(curl -sL https://run.NodeQuality.com) <&"$TTY_FD"; then
-                            log SUCCESS 'NQ脚本执行结束'
-                        else log ERROR 'NQ脚本执行失败'; fi
-                    else log ERROR '无法安装 curl，未执行 NQ脚本'; fi
+                        case ${actions[current]} in
+                            '@nq') script_url=https://run.NodeQuality.com; script_flags=-sL ;;
+                            '@mirrors') script_url=https://linuxmirrors.cn/main.sh; script_flags=-sSL ;;
+                        esac
+                        log INFO "开始执行 ${labels[current]}"
+                        if bash <(curl "$script_flags" "$script_url") <&"$TTY_FD"; then
+                            log SUCCESS "${labels[current]}执行结束"
+                        else log ERROR "${labels[current]}执行失败"; fi
+                        # 换源可能改变仓库，下次安装需要重新刷新索引。
+                        if [[ ${actions[current]} == '@mirrors' ]]; then APT_UPDATED=0; fi
+                    else log ERROR "无法安装 curl，未执行${labels[current]}"; fi
                 else
                     run_command "${actions[current]}" || log WARN '操作失败，请查看上方错误'
                 fi

@@ -45,10 +45,11 @@ bash debian.sh --user alice --ssh-key /path/to/id_ed25519.pub set_ssh
 命令可以批量执行；任一步失败即停止后续命令并返回非零状态。
 不带命令时使用方向键菜单：上下键移动、回车执行，也支持数字后回车和 q 退出。
 菜单按基础安装、Docker、SSH、系统配置、维护操作分组排序，相关操作相邻。
-“常用脚本”父菜单包含“NQ脚本”，执行命令为：
+“常用脚本”父菜单包含“NQ脚本”和“一键换源”，执行命令分别为：
 
 ```bash
 bash <(curl -sL https://run.NodeQuality.com)
+bash <(curl -sSL https://linuxmirrors.cn/main.sh)
 ```
 
 脚本以当前执行用户身份运行，交互输入连接到终端；完成后按任意键返回子菜单。
@@ -82,7 +83,7 @@ bash debian.sh --all-tools set_libs
 | ZSH | 使用 Debian 的 zsh-autosuggestions、zsh-syntax-highlighting；配置目标用户的 shell |
 | 服务环境 | 检查 systemd 正在运行；普通容器仅支持不依赖服务的功能 |
 
-软件源应与系统发行版一致。脚本不会自动切换 APT 源或跨发行版安装软件包。
+软件源应与系统发行版一致。仅主动选择“一键换源”时运行换源脚本；不会自动切换 APT 源或跨发行版安装软件包。
 旧版本的软件源可能已归档；APT 更新失败时会停止并提示检查源，不会自动关闭签名验证。
 常用工具菜单内的可选包缺失可跳过；SSH、Docker 等功能的关键依赖安装失败仍会停止。
 不同版本的工具功能可能不同；本脚本不保证仓库版与上游最新版完全一致。
