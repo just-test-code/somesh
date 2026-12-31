@@ -18,6 +18,12 @@ function main(config) {
           "🇯🇵 日本",
           "🇺🇲 美国",
           "🇰🇷 韩国",
+          "🇨🇦 加拿大",
+          "🇮🇳 印度",
+          "🇩🇪 德国",
+          "🇫🇷 法国",
+          "🇦🇺 澳大利亚",
+          "🇬🇧 英国",
           "DIRECT"
         ]
       },
@@ -57,7 +63,20 @@ function main(config) {
         "interval": 300,
         "tolerance": 50,
         "include-all": true,
-        "exclude-filter": "(?i)中|香|CN|cn|HK|hk|俄|ru|RU"
+        "exclude-filter": "(?i)中|香|CN|cn|HK|hk|俄|ru|RU",
+        "proxies": [
+          "🇹🇼 台湾",
+          "🇸🇬 狮城",
+          "🇯🇵 日本",
+          "🇺🇲 美国",
+          "🇰🇷 韩国",
+          "🇨🇦 加拿大",
+          "🇮🇳 印度",
+          "🇩🇪 德国",
+          "🇫🇷 法国",
+          "🇦🇺 澳大利亚",
+          "🇬🇧 英国"
+        ]
       },
       {
         "name": "💬 OpenAi",
@@ -72,7 +91,13 @@ function main(config) {
           "🇸🇬 狮城",
           "🇯🇵 日本",
           "🇺🇲 美国",
-          "🇰🇷 韩国"
+          "🇰🇷 韩国",
+          "🇨🇦 加拿大",
+          "🇮🇳 印度",
+          "🇩🇪 德国",
+          "🇫🇷 法国",
+          "🇦🇺 澳大利亚",
+          "🇬🇧 英国"
         ]
       },
       {
@@ -88,7 +113,13 @@ function main(config) {
           "🇸🇬 狮城",
           "🇯🇵 日本",
           "🇺🇲 美国",
-          "🇰🇷 韩国"
+          "🇰🇷 韩国",
+          "🇨🇦 加拿大",
+          "🇮🇳 印度",
+          "🇩🇪 德国",
+          "🇫🇷 法国",
+          "🇦🇺 澳大利亚",
+          "🇬🇧 英国"
         ]
       },
       {
@@ -258,7 +289,7 @@ function main(config) {
       {
         "name": "🇹🇼 台湾",
         "include-all": true,
-        "filter": "(?i)台|新北|彰化|TW|Taiwan",
+        "filter": "(?i)台湾|台北|台中|新北|彰化|Taiwan",
         "type": "url-test",
         "interval": 300,
         "tolerance": 50
@@ -275,6 +306,54 @@ function main(config) {
         "name": "🇰🇷 韩国",
         "include-all": true,
         "filter": "(?i)KR|Korea|KOR|首尔|韩|韓",
+        "type": "url-test",
+        "interval": 300,
+        "tolerance": 50
+      },
+      {
+        "name": "🇨🇦 加拿大",
+        "include-all": true,
+        "filter": "(?i)加拿大|Canada|CA",
+        "type": "url-test",
+        "interval": 300,
+        "tolerance": 50
+      },
+      {
+        "name": "🇮🇳 印度",
+        "include-all": true,
+        "filter": "(?i)印度|India",
+        "type": "url-test",
+        "interval": 300,
+        "tolerance": 50
+      },
+      {
+        "name": "🇩🇪 德国",
+        "include-all": true,
+        "filter": "(?i)德国|Germany|Frankfurt",
+        "type": "url-test",
+        "interval": 300,
+        "tolerance": 50
+      },
+      {
+        "name": "🇫🇷 法国",
+        "include-all": true,
+        "filter": "(?i)法国|France",
+        "type": "url-test",
+        "interval": 300,
+        "tolerance": 50
+      },
+      {
+        "name": "🇦🇺 澳大利亚",
+        "include-all": true,
+        "filter": "(?i)澳大利亚|澳洲|Australia",
+        "type": "url-test",
+        "interval": 300,
+        "tolerance": 50
+      },
+      {
+        "name": "🇬🇧 英国",
+        "include-all": true,
+        "filter": "(?i)英国|UK|United Kingdom|Britain",
         "type": "url-test",
         "interval": 300,
         "tolerance": 50
