@@ -70,6 +70,7 @@ PROCESS-NAME,orca-computer-use-macos
 PROCESS-NAME,orca-keyboard-layout
 PROCESS-NAME,com.stablyai.orca
 PROCESS-NAME,com.stablyai.orca.helper
+PROCESS-NAME,Orca.app
 DOMAIN-SUFFIX,orca.dev
 DOMAIN-SUFFIX,onorca.dev
 
