@@ -8,7 +8,7 @@ function main(config) {
         "type": "select",
         "proxies": [
           "♻️ 自动选择",
-          "✨ 非大陆节点",
+          "✨ 非大陆区域",
           "🔯 故障转移",
           "🔮 负载均衡",
           "🚀 手动切换",
@@ -57,13 +57,11 @@ function main(config) {
         "include-all": true
       },
       {
-        "name": "✨ 非大陆节点",
+        "name": "✨ 非大陆区域",
         "type": "url-test",
         "url": "http://cp.cloudflare.com/generate_204",
         "interval": 300,
         "tolerance": 50,
-        "include-all": true,
-        "exclude-filter": "(?i)中|香|CN|cn|HK|hk|俄|ru|RU",
         "proxies": [
           "🇹🇼 台湾",
           "🇸🇬 狮城",
@@ -82,7 +80,7 @@ function main(config) {
         "name": "💬 OpenAi",
         "type": "select",
         "proxies": [
-          "✨ 非大陆节点",
+          "✨ 非大陆区域",
           "🚀 节点选择",
           "🚀 手动切换",
           "DIRECT",
@@ -104,7 +102,7 @@ function main(config) {
         "name": "😊 编程依赖",
         "type": "select",
         "proxies": [
-          "✨ 非大陆节点",
+          "✨ 非大陆区域",
           "🚀 节点选择",
           "🚀 手动切换",
           "DIRECT",
